@@ -1,7 +1,7 @@
 # 星幕皮肤工作台（Starveil Skin Workbench）
 
-面向 **Codex / ChatGPT Desktop** 的一站式**可视化皮肤工作台、无侵入式运行时美化启动器与多应用无感贴窗开机动画守护**（v1.1.0）。  
-无需修改客户端原始程序文件，通过 Electron + CDP（Chrome DevTools Protocol）将个性化静态/动态壁纸、透明质感与主题配色平滑注入 Codex / ChatGPT；并通过原生 Win32/WPF 轻量守护进程为 **Codex / ChatGPT**、**Gemini (Antigravity)**、**DeepSeek Harness**、**Claude** 及任意自定义桌面程序提供无感贴窗开机动画与动态背景体验。
+面向 **Codex Desktop** 的一站式**可视化皮肤工作台、无侵入式运行时美化启动器与多应用无感贴窗开机动画守护**（v1.1.0）。  
+无需修改客户端原始程序文件，通过 Electron + CDP（Chrome DevTools Protocol）将个性化静态/动态壁纸、透明质感与主题配色平滑注入 Codex；并通过原生 Win32/WPF 轻量守护进程为 **Codex**、**Gemini (Antigravity)**、**DeepSeek Harness**、**Claude** 及任意自定义桌面程序提供无感贴窗开机动画与动态背景体验。
 
 ---
 
