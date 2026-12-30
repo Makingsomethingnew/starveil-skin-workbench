@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://api.dreamskin.cc">
+  <title>星幕社区图库</title>
+  <link rel="stylesheet" href="theme-preview.css">
+  <link rel="stylesheet" href="theme-workbench.css">
+  <link rel="stylesheet" href="community-gallery.css">
+  <link rel="stylesheet" href="starlight.css">
+  <script defer src="download-queue.js"></script>
+  <script defer src="studio-chrome.js"></script>
+  <script defer src="community-gallery.js"></script>
+</head>
+<body class="workbench community-gallery">
+  <header class="community-titlebar">
+    <div class="brand-copy">
+      <span class="brand-eyebrow">STARVEIL COMMUNITY // GALLERY</span>
+      <h1>星幕社区图库</h1>
+    </div>
+    <div class="settings-actions">
+      <button id="refresh" class="subtle">刷新</button>
+      <button id="site" class="subtle">社区网页</button>
+    </div>
+  </header>
+  <main>
+    <form id="search-form" role="search">
+      <input id="query" type="search" maxlength="80" placeholder="搜索皮肤名称或作者" aria-label="搜索皮肤名称或作者">
+      <button id="search" class="soft-accent">搜索</button>
+      <button id="clear-search" class="ghost" type="button" hidden>清除</button>
+    </form>
+    <div id="gallery-filters" class="gallery-filters" role="group" aria-label="下载状态筛选">
+      <button type="button" data-gallery-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-gallery-filter="unsaved" aria-pressed="false">未下载</button>
+      <button type="button" data-gallery-filter="saved" aria-pressed="false">已下载</button>
+    </div>
+    <div class="queue-bar">
+      <button id="queue-select" type="button" disabled>全选可下载</button>
+      <button id="queue-add">下载选中</button>
+      <button id="queue-pause">暂停队列</button>
+      <button id="queue-clear">取消等待</button>
+      <button id="queue-retry" hidden>重试失败项</button>
+      <span id="queue-state" role="status">可勾选多个主题</span>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="gallery" aria-label="社区主题"></div>
+    <button id="more" hidden>加载更多</button>
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" title="回到顶部">↑</button>
+    <dialog id="cover-preview" aria-labelledby="cover-title">
+      <div class="section-row">
+        <div class="cover-modal-meta">
+          <h2 id="cover-title"></h2>
+          <p id="cover-author"></p>
+        </div>
+        <form method="dialog"><button class="ghost">关闭</button></form>
+      </div>
+      <div class="cover-stage">
+        <button id="cover-prev" class="cover-nav-btn" type="button" aria-label="上一张" title="上一张（←）">‹</button>
+        <img id="cover-image" alt="">
+        <button id="cover-next" class="cover-nav-btn" type="button" aria-label="下一张" title="下一张（→）">›</button>
+      </div>
+      <div class="cover-modal-footer">
+        <div class="cover-modal-footer-meta">
+          <span id="cover-counter" class="cover-counter tabular-nums"></span>
+          <span id="cover-modal-status" role="status"></span>
+        </div>
+        <div class="cover-modal-actions">
+          <button id="cover-download" type="button">下载壁纸</button>
+          <button id="cover-apply" class="primary" type="button">下载并应用</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+</body>
+</html>

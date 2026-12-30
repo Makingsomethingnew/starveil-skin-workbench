@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' file:">
+<title>星幕 · 快速换肤</title><link rel="stylesheet" href="quick-picker.css"><script defer src="quick-picker.js"></script>
+<body>
+<header>
+  <strong>快速换肤</strong>
+  <button id="fav" type="button" aria-pressed="false">我的收藏</button>
+  <button id="random" type="button">随机</button>
+  <button id="off" type="button">恢复原生</button>
+  <button id="close" type="button" aria-label="关闭">Esc</button>
+</header>
+<div class="search-row">
+  <input id="query" type="search" maxlength="60" placeholder="搜索皮肤名称（方向键选肤 · Enter 应用 · Esc 清空/关闭）" aria-label="搜索皮肤名称">
+</div>
+<main id="picker-grid" role="listbox" aria-label="皮肤列表"></main>
+<footer id="picker-note" role="status">正在读取皮肤…</footer>
+</body></html>

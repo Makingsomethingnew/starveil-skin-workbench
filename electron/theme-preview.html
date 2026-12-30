@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; img-src 'self' file:; media-src 'self' file:">
+  <title>星幕皮肤工作台</title>
+  <link rel="stylesheet" href="theme-preview.css">
+  <link rel="stylesheet" href="theme-workbench.css">
+  <link rel="stylesheet" href="preview-interactions.css">
+  <link rel="stylesheet" href="starlight.css">
+  <link rel="stylesheet" href="studio-plus.css">
+  <script defer src="workbench-utils.js"></script>
+  <script defer src="startup-diagnostics-panel.js"></script>
+  <script defer src="boot-overlay-panel.js"></script>
+  <script defer src="maintenance-panel.js"></script>
+  <script defer src="studio-chrome.js"></script>
+  <script defer src="preview-interactions.js"></script>
+  <script defer src="skin-rail.js"></script>
+  <script defer src="studio-preload.js"></script>
+  <script defer src="studio-scenes.js"></script>
+  <script defer src="studio-ui.js"></script>
+  <script defer src="clip-editor.js"></script>
+  <script defer src="theme-preview.js"></script>
+</head>
+<body id="atelier" class="workbench desktop-studio">
+  <div class="app-shell">
+    <img id="studio-backdrop" alt="" aria-hidden="true">
+    <aside class="app-sidebar">
+      <header class="masthead">
+        <div class="wordmark">
+          <button type="button" id="rail-toggle" aria-expanded="true" aria-label="收起导航" title="收起导航">
+            <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h11M3 15h14"/></svg>
+          </button>
+          <svg class="brand-comet" viewBox="0 0 54 46" fill="none" aria-hidden="true">
+            <path d="M10 30C4 26 5 15 17 9c7-4 15-5 21-2 8 4 8 14 2 22C31 41 15 43 9 35" fill="#a89af8" stroke="#55469a" stroke-width="2.6"/>
+            <path d="M10 23C13 13 27 6 37 9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M8 21C-7 39 19 34 37 23 55 12 52 8 42 11" stroke="#53469b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M7 23C-1 36 21 32 35 24" stroke="#ffacbf" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="m25 9 4.5 7 8.5.3-5.4 6.5 2 8.2-8-3.3-7 4.6.7-8.5-6.5-5.4 8.2-2z" fill="#ffde83" stroke="#55418f" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="m45 1 1.6 4L51 7l-4.4 1.6-1.6 4-1.7-4L39 7l4.3-2z" fill="#f486ac"/><circle cx="43" cy="34" r="2.1" fill="#ec94bc"/>
+          </svg>
+          <div class="brand-copy"><h1 title="星幕皮肤工作台">星幕<span>皮肤工作台</span></h1></div>
+          <button id="rail-close" type="button" title="收起导航" aria-label="收起导航"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+        </div>
+      </header>
+
+      <nav class="workbench-tabs" role="tablist" aria-label="工作台">
+        <button id="tab-appearance" type="button" role="tab" aria-selected="true" aria-controls="panel-appearance">
+          <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 0 0 12c1.1 0 1.6-.7 1.6-1.4 0-.4-.2-.8-.2-1.1 0-.6.5-1.1 1.1-1.1H12a2 2 0 0 0 2-2A6 6 0 0 0 8 2Z"/><circle cx="5.5" cy="6.8" r=".7" fill="currentColor"/><circle cx="8" cy="5.2" r=".7" fill="currentColor"/><circle cx="10.7" cy="6.6" r=".7" fill="currentColor"/></svg>
+          <span>工作台</span>
+          <span id="tab-appearance-dot" class="nav-dirty-dot" hidden aria-hidden="true" title="有尚未应用的外观调整"></span>
+        </button>
+        <button id="tab-library" type="button" role="tab" aria-selected="false" aria-controls="panel-library" tabindex="-1">
+          <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1.1"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1.1"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1.1"/><rect x="9" y="9" width="4.8" height="4.8" rx="1.1"/></svg>
+          <span>主题库</span>
+        </button>
+        <button id="tab-startup" type="button" role="tab" aria-selected="false" aria-controls="panel-startup" tabindex="-1">
+          <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M6.6 5.6 10.6 8l-4 2.4Z"/></svg>
+          <span>启动设置</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-group">
+        <span class="sidebar-group-title">扩展</span>
+        <button id="sidebar-community" class="nav-external" type="button">
+          <span class="btn-label"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.8 1.6 2.7 3.5 2.7 5.8S9.8 12.2 8 13.8C6.2 12.2 5.3 10.3 5.3 8S6.2 3.8 8 2.2Z"/></svg><span>社区图库</span></span>
+          <span class="nav-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button id="launch" class="primary" title="启动 Codex">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 14 3 3c6-2 10-7 11-14C14 4 9 8 7 14Zm1-3H5l-3 4 5-1m6 2v3l-4 3 1-5M6 17l-3 4 4-3"/><circle cx="15.5" cy="8.5" r="1.7"/></svg>
+          <span id="launch-label">启动 Codex</span>
+        </button>
+        <div class="sidebar-footer-actions">
+          <button id="compact-view" class="subtle" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"/><path d="M2 6h12M6 6v7"/></svg><span id="compact-label">紧凑视图</span></button>
+          <button id="maintenance-open" aria-label="关于与维护" title="关于与维护" class="subtle" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 2h5.2l.8 2.7 2 .9 2.3-.9 2.6 4.5-2 1.8v2l2 1.8-2.6 4.5-2.3-.9-2 .9-.8 2.7H9.4l-.8-2.7-2-.9-2.3.9-2.6-4.5 2-1.8v-2l-2-1.8 2.6-4.5 2.3.9 2-.9Z"/><circle cx="12" cy="12" r="3.6"/></svg><span>关于与维护</span><span id="update-badge" class="update-badge" hidden>新版</span></button>
+        </div>
+      </div>
+      <header class="titlebar-strip">
+        <div class="titlebar-heading">
+          <span id="stage-title" class="stage-title">外观调色</span>
+        </div>
+        <div class="workbench-status" aria-label="当前设置">
+          <button id="top-theme" type="button" class="status-pill status-pill--theme"></button>
+          <button id="top-client" type="button" class="status-pill status-pill--client" title="等待客户端状态">等待客户端状态</button>
+          <button id="top-startup" type="button" class="status-pill status-pill--startup"></button>
+          <button id="missing-materials" type="button" hidden></button>
+        </div>
+      </header>
+    </aside>
+
+    <div class="app-stage">
+
+      <main class="stage-scroll">
+        <p id="config-recovery" role="status" hidden></p>
+        <p id="safe-banner" role="status" hidden>安全模式 · 仅本地预览，已暂停客户端连接、贴窗和全局快捷键。关闭工作台后重新打开即可恢复。</p>
+
+        <div class="workspace" id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" tabindex="0">
+          <section class="display">
+            <div class="viewport is-shell-hidden" id="viewport">
+              <button type="button" id="exit-focus" hidden>退出预览 · Esc</button>
+              <img id="wallpaper" alt="">
+              <video id="wallpaper-motion" muted loop playsinline hidden aria-hidden="true"></video>
+              <div class="veil"></div>
+              <div class="framing-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <span id="framing-coords" class="framing-coords tabular-nums" aria-hidden="true">X 50% · Y 50%</span>
+              <span id="framing-hint" class="framing-hint" aria-hidden="true">按住可拖动构图 · 按住空格看纯壁纸</span>
+              <div class="window-sample" aria-hidden="true">
+                <div class="sample-rail">
+                  <div class="sample-dots"><i></i><i></i><i></i></div>
+                  <div class="sample-nav">
+                    <div class="sample-brand">Codex</div>
+                    <div class="sample-action"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4l3 3M4 16l3.5-1 9-9-3-3-9 9z"/></svg>新对话</div>
+                    <div class="sample-project"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h5l2 2h7v7H3zM3 7V5h5l2 2h7v2"/></svg>工作区</div>
+                    <span></span><span></span><span></span>
+                  </div>
+                  <div class="sample-rail-foot"><span></span></div>
+                </div>
+                <div class="sample-main">
+                  <div class="sample-topbar">
+                    <span class="sample-workspace-tag">工作区</span>
+                    <span class="sample-model-pill">Codex</span>
+                  </div>
+                  <div class="sample-content" id="scene-content"><strong>我们要构建什么？</strong></div>
+                  <div class="sample-input">
+                    <span>和 Codex 一起工作</span>
+                    <span class="sample-send">↑</span>
+                  </div>
+                </div>
+              </div>
+              <div class="art-caption" aria-hidden="true">
+                <div class="art-signature"><span id="art-name"></span><svg viewBox="0 0 42 34" fill="currentColor"><path d="M15 2Q16 15 28 16Q16 17 15 30Q14 17 2 16Q14 15 15 2"/><path d="M32 0Q33 7 40 8Q33 9 32 16Q31 9 24 8Q31 7 32 0" fill="#ffdc86"/></svg></div>
+                <div class="art-byline"><i></i><span id="art-state"></span></div>
+              </div>
+              <div class="art-buttons">
+                  <button id="favorite-preview" type="button" aria-label="收藏当前皮肤" aria-pressed="false" title="收藏当前皮肤"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.5 5 5.5.8-4 4 .95 5.5L10 14.7l-4.95 2.6L6 11.8l-4-4L7.5 7Z"/></svg></button>
+                  <button id="enter-focus" type="button" title="沉浸预览（双击画面）" aria-label="沉浸预览"><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/></svg></button>
+              </div>
+              <div class="preview-badges">
+                <span id="preview-label" class="preview-label">外观预览</span>
+                <span id="media-meta" class="media-meta tabular-nums" hidden></span>
+              </div>
+              <button id="toggle-motion-play" class="motion-play-btn" type="button" hidden aria-label="暂停动态壁纸" title="暂停或播放动态壁纸">❚❚</button>
+              <div class="viewport-drop-overlay" aria-hidden="true">
+                <div class="viewport-drop-card">
+                  <svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 11V3.5M5 6.2 8 3.2l3 3M3 11.5v1.3A1.2 1.2 0 0 0 4.2 14h7.6a1.2 1.2 0 0 0 1.2-1.2v-1.3"/></svg>
+                  <strong>松开即可导入壁纸或主题包</strong>
+                  <span>支持 JPG/PNG/WebP/GIF/BMP、MP4/WebM 动态壁纸，以及 .moss-skin.json / .cdskin / .dreamskin</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-actions" aria-label="预览操作">
+              <div class="settings-actions">
+                <div class="scene-segmented" id="preview-scene-tabs" role="group" aria-label="预览场景">
+                  <button id="toggle-shell" type="button" aria-pressed="true" title="隐藏模拟窗口，保留调色。按住空格可查看原图"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="m3 14 4-4 3 3 3-4 4 5"/><circle cx="8" cy="7.5" r="1"/></svg>壁纸</button>
+                  <button type="button" data-preview-scene="home" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m3 9 7-6 7 6v7a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1Z"/></svg>首页</button>
+                  <button type="button" data-preview-scene="chat" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M6 3h8a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3Zm1 5h6m-6 3h3"/></svg>对话</button>
+                  <button type="button" data-preview-scene="code" aria-pressed="false"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m6 6-4 4 4 4m8-8 4 4-4 4M12 3 8 17"/></svg>代码</button>
+                </div>
+                <div class="preview-tools">
+                  <button id="studio-scene-toggle" type="button" aria-haspopup="dialog" aria-controls="studio-scene" title="情景模式" aria-label="情景模式">
+                    <svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4"/><path d="M10 1v2m0 14v2M1 10h2m14 0h2M3.6 3.6 5 5m10 10 1.4 1.4M3.6 16.4 5 15M15 5l1.4-1.4"/></svg>
+                    <span>日常</span>
+                  </button>
+                  <button id="toggle-split" type="button" aria-pressed="false" title="调整参数后可左右对比" aria-label="左右对比调整前后" disabled><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M7 4H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3m6-12h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3M5 10h2m6 0h2"/></svg></button>
+                  <button id="quick-import-wallpaper" type="button" title="导入本地图片壁纸（支持拖入文件或 Ctrl+V 粘贴图片）" aria-label="导入图片"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h8m5 5v6H3V5m0 9 4-4 3 3 2-2 4 4M15 2v6m-3-3h6"/></svg></button>
+                  <button id="focus-preview" type="button" aria-controls="appearance-controls" aria-expanded="true" aria-label="收起调色" title="收起调色"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM12 4v12M5.5 8l2 2-2 2"/></svg></button>
+                </div>
+                <span id="appearance-changed" role="status" hidden>外观已调整</span>
+              </div>
+
+            </div>
+
+            <div class="quick-strip">
+              <div class="quick-strip-head">
+                <select id="quick-source" title="选择皮肤分组" aria-label="皮肤分组"><option value="featured">内置皮肤</option><option value="recent">最近使用</option><option value="favorites">我的收藏</option></select>
+                <div class="quick-groups" id="quick-groups" role="group" aria-label="皮肤分组">
+                  <button type="button" data-source="featured" aria-label="内置皮肤" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 1.5 2.6 5.3 5.8.9-4.2 4.1 1 5.7-5.2-2.7-5.2 2.7 1-5.7-4.2-4.1 5.8-.9Z"/></svg>内置<span>皮肤</span></button>
+                  <button type="button" data-source="recent" aria-label="最近使用" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.4 8a7.6 7.6 0 1 1 1 6M2 3v5h5M10 5.5V10l3 2"/></svg>最近<span>使用</span></button>
+                  <button type="button" data-source="favorites" aria-label="我的收藏" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.9 17C4 12.2 2 10.1 2 7a4.3 4.3 0 0 1 8-2 4.3 4.3 0 0 1 8 2c0 3.1-2 5.2-8.1 10Z"/></svg><span>我的</span>收藏</button>
+                </div>
+                <div class="quick-strip-actions">
+                  <button id="random-theme" class="ghost-link" type="button" title="随机试穿内置皮肤">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 4.8h2.6l5.4 6.4h3.6M11.8 9.2l2 2-2 2M13.8 4.8h-3.6L8.7 6.6M4.8 11.2H2.2M11.8 2.8l2 2-2 2"/></svg>
+                    <span>随机换肤</span>
+                  </button>
+                  <button id="choose-theme" class="ghost-link" type="button">主题库<svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+                </div>
+                <div class="quick-pager" id="quick-pager" role="group" aria-label="浏览皮肤" hidden>
+                  <button id="quick-prev" type="button" aria-label="上一组皮肤" title="上一组" aria-controls="quick-themes"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+                  <span id="quick-range" aria-live="off"></span>
+                  <button id="quick-next" type="button" aria-label="下一组皮肤" title="下一组" aria-controls="quick-themes"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+                </div>
+              </div>
+              <div class="quick-track">
+                <div id="quick-themes" class="quick-themes" role="group" aria-label="皮肤缩略图" aria-describedby="quick-help"></div>
+                <span id="quick-help" hidden>使用左右方向键浏览，回车选中。按 Home 或 End 到达首尾。</span>
+              </div>
+            </div>
+
+            <div id="draft-actions" class="settings-actions draft-actions" hidden>
+              <span>有未保存的外观草稿</span>
+              <button id="resume-draft">继续编辑</button>
+              <button id="discard-draft" class="ghost">恢复已保存版本</button>
+            </div>
+
+
+          </section>
+
+          <div id="tune-divider" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调节调色面板宽度" aria-controls="appearance-controls" title="拖动调节宽度 · 双击恢复默认"></div>
+          <aside class="settings" id="appearance-controls" aria-label="外观参数" tabindex="0">
+            <div class="tune-header"><img class="painter" src="artist-rest.png" aria-hidden="true" alt="" width="132" height="99" draggable="false"><h2>调色手册</h2><button id="preset-toggle" class="ghost-link" type="button" aria-expanded="false" aria-controls="preset-create" title="保存当前透明度设置"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>存为预设</button></div>
+            <fieldset class="appearance-presets">
+              <legend>透明度预设</legend>
+              <div class="appearance-preset-options">
+                <button type="button" data-appearance="reading" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 6C8 4 4 4 2 4v11c3 0 6 .2 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2Zm0 0v11"/></svg>阅读</button>
+                <button type="button" data-appearance="balanced" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor"/></svg>均衡</button>
+                <button type="button" data-appearance="wallpaper" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m8 3 2.2 5.2 5.3 2.3-5.3 2.1L8 18l-2.2-5.4L1 10.5l4.8-2.3ZM16 2v5m-2.5-2.5h5"/></svg>鲜明</button>
+              </div>
+              <div id="custom-appearance-list" class="custom-appearance-list" hidden></div>
+              <div class="appearance-custom-save" id="preset-create" hidden>
+                <input id="appearance-preset-name" type="text" maxlength="24" placeholder="输入预设名称" aria-label="透明度预设名称">
+                <button type="button" id="save-appearance">保存</button>
+              </div>
+            </fieldset>
+            <div class="appearance-range">
+              <div class="range-heading"><label for="shade">遮罩深度</label><div class="range-actions">
+                <button class="range-reset" id="shade-reset" type="button" aria-label="还原遮罩深度" title="还原遮罩深度" disabled>↶</button>
+                <div class="percent-input"><input id="shade-value" type="number" inputmode="numeric" aria-label="遮罩深度百分比"><span aria-hidden="true">%</span></div>
+              </div></div>
+              <input id="shade" type="range" min="0" max="90" value="36">
+            </div>
+            <div class="appearance-range">
+              <div class="range-heading"><label for="zoom">壁纸缩放</label><div class="range-actions">
+                <button class="range-reset" id="zoom-reset" type="button" aria-label="还原缩放" disabled>↶</button>
+                <div class="percent-input"><input id="zoom-value" type="number" min="100" max="300" aria-label="缩放百分比"><span>%</span></div>
+              </div></div>
+              <input id="zoom" type="range" min="100" max="300" value="100" title="也可在预览区按 Ctrl + 滚轮缩放">
+            </div>
+            <div class="xy-control">
+              <div class="range-heading">
+                <span class="xy-label">构图位置</span>
+                <button id="auto-frame" type="button" class="ghost" title="根据当前画面的局部对比度估算主体重心，可按 Ctrl+Z 撤销"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M3 7V4a1 1 0 0 1 1-1h3m6 0h3a1 1 0 0 1 1 1v3m0 6v3a1 1 0 0 1-1 1h-3m-6 0H4a1 1 0 0 1-1-1v-3"/><circle cx="10" cy="10" r="3"/></svg>智能构图</button>
+                <div class="range-actions">
+                  <button class="range-reset" id="x-reset" type="button" aria-label="还原水平位置" title="还原水平位置" disabled>↶ X</button>
+                  <button class="range-reset" id="y-reset" type="button" aria-label="还原垂直位置" title="还原垂直位置" disabled>↶ Y</button>
+                </div>
+              </div>
+              <div class="xy-pad" id="xy-pad" title="亮框内为可见范围。拖动调整位置，双击或按 Home 居中" role="group" aria-label="构图位置">
+                <div id="xy-map">
+                  <div class="xy-clip" aria-hidden="true">
+                    <canvas id="xy-image" width="1" height="1"></canvas>
+                    <div id="xy-view"></div>
+                    <div class="xy-grid"></div>
+                  </div>
+                  <div class="xy-dot" id="xy-dot" role="slider" tabindex="0" aria-label="构图焦点，方向键移动，Home 居中" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="水平 50%，垂直 50%"></div>
+                </div>
+              </div>
+              <div class="xy-readouts">
+                <label class="xy-chip" for="x-value"><span>水平 X</span><span class="percent-input"><input id="x-value" type="number" inputmode="numeric" aria-label="水平位置百分比"><span aria-hidden="true">%</span></span></label>
+                <label class="xy-chip" for="y-value"><span>垂直 Y</span><span class="percent-input"><input id="y-value" type="number" inputmode="numeric" aria-label="垂直位置百分比"><span aria-hidden="true">%</span></span></label>
+              </div>
+              <input id="x" type="range" min="0" max="100" value="50" hidden>
+              <input id="y" type="range" min="0" max="100" value="50" hidden>
+            </div>
+            <details class="appearance-advanced">
+              <summary><svg class="ui-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m3 7 7-4 7 4-7 4-7-4Zm0 4 7 4 7-4M3 14l7 4 7-4"/></svg>图层与滤镜<svg class="ui-icon disclosure-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg></summary>
+              <div class="appearance-range">
+                <div class="range-heading"><label for="sidebar">侧栏不透明度</label><div class="range-actions">
+                  <button class="range-reset" id="sidebar-reset" type="button" aria-label="还原侧栏不透明度" title="还原侧栏不透明度" disabled>↶</button>
+                  <div class="percent-input"><input id="sidebar-value" type="number" inputmode="numeric" aria-label="侧栏不透明度百分比"><span aria-hidden="true">%</span></div>
+                </div></div>
+                <input id="sidebar" type="range" min="0" max="100" value="74">
+              </div>
+              <div class="appearance-range">
+                <div class="range-heading"><label for="composer">输入框不透明度</label><div class="range-actions">
+                  <button class="range-reset" id="composer-reset" type="button" aria-label="还原输入框不透明度" title="还原输入框不透明度" disabled>↶</button>
+                  <div class="percent-input"><input id="composer-value" type="number" inputmode="numeric" aria-label="输入框不透明度百分比"><span aria-hidden="true">%</span></div>
+                </div></div>
+                <input id="composer" type="range" min="0" max="100" value="84">
+              </div>
+              <div class="appearance-range">
+                <div class="range-heading"><label for="bubble">消息气泡不透明度</label><div class="range-actions">
+                  <button class="range-reset" id="bubble-reset" type="button" aria-label="还原消息气泡不透明度" title="还原消息气泡不透明度" disabled>↶</button>
+                  <div class="percent-input"><input id="bubble-value" type="number" inputmode="numeric" aria-label="消息气泡不透明度百分比"><span aria-hidden="true">%</span></div>
+                </div></div>
+                <input id="bubble" type="range" min="0" max="100" value="62">
+              </div>
+              <div class="appearance-range">
+                <div class="range-heading"><label for="blur">毛玻璃模糊度</label><div class="range-actions">
+                  <button class="range-reset" id="blur-reset" type="button" aria-label="还原毛玻璃模糊度" title="还原毛玻璃模糊度" disabled>↶</button>
+                  <div class="percent-input"><input id="blur-value" type="number" inputmode="numeric" aria-label="毛玻璃模糊度像素"><span aria-hidden="true">px</span></div>
+                </div></div>
+                <input id="blur" type="range" min="0" max="24" value="16">
+              </div>
+              <div class="appearance-range">
+                <div class="range-heading"><label for="bgBlur">壁纸模糊</label><div class="range-actions">
+                  <button class="range-reset" id="bgBlur-reset" type="button" aria-label="还原壁纸模糊" title="还原壁纸模糊" disabled>↶</button>
+                  <div class="percent-input"><input id="bgBlur-value" type="number" inputmode="numeric" aria-label="壁纸模糊像素"><span aria-hidden="true">px</span></div>
+                </div></div>
+                <input id="bgBlur" type="range" min="0" max="12" value="0">
+              </div>
+              <div class="appearance-range">
+                <div class="range-heading"><label for="bgBrightness">壁纸亮度</label><div class="range-actions">
+                  <button class="range-reset" id="bgBrightness-reset" type="button" aria-label="还原壁纸亮度" title="还原壁纸亮度" disabled>↶</button>
+                  <div class="percent-input"><input id="bgBrightness-value" type="number" inputmode="numeric" aria-label="壁纸亮度百分比"><span aria-hidden="true">%</span></div>
+                </div></div>
+                <input id="bgBrightness" type="range" min="60" max="130" value="100">
+              </div>
+            </details>
+            <div class="pair">
+              <label>取景<select id="fit"><option value="cover">铺满</option><option value="contain">完整显示</option></select></label>
+              <div class="accent-control">
+                <div class="accent-label-row">
+                  <label for="accent">强调色</label>
+                  <button id="auto-accent" class="accent-auto-btn" type="button" title="从当前壁纸提取推荐强调色" aria-label="从当前壁纸提取推荐强调色">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m8 2 1.2 3.3L12.5 6.5 9.2 7.7 8 11 6.8 7.7 3.5 6.5l3.3-1.2L8 2Zm4.2 8.2.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6.6-1.6Z"/></svg>
+                    <span>取色</span>
+                  </button>
+                </div>
+                <span class="color-field"><input id="accent" type="color" value="#91c9ed"><input id="accent-hex" class="color-hex tabular-nums" type="text" value="#91C9ED" maxlength="7" spellcheck="false" autocomplete="off" aria-label="强调色十六进制值"></span>
+                <div id="accent-swatches" class="accent-swatches" role="group" aria-label="壁纸推荐色板" hidden></div>
+              </div>
+            </div>
+            <div class="studio-options">
+                <label class="ambient-option switch-label" title="只改变工作台配色，保留客户端强调色"><input type="checkbox" id="ambient-follow" checked>跟随壁纸配色</label>
+                <label class="ambient-option switch-label" title="将当前壁纸淡化后铺在工作台背景上"><input type="checkbox" id="studio-immersive">沉浸背景</label>
+            </div>
+          </aside>
+            <div class="preview-apply">
+              <label id="live-sync-wrap" class="live-sync-toggle switch-label" title="连接 Codex 后可实时同步"><input id="live-sync-codex" type="checkbox" disabled><span>实时同步</span></label>
+              <div class="adjust-tools">
+                <button id="compare-preview" aria-pressed="false" disabled title="按住查看调整前的效果" aria-label="按住对比"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M7 4H3v12h4M13 4h4v12h-4"/></svg><span>按住对比</span></button>
+                <button id="compare-current" aria-pressed="false" hidden>对比当前外观</button>
+                <button id="reset-preview" class="ghost" disabled title="撤销本次调整" aria-label="撤销调整"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h8a5 5 0 0 1 0 10H8M7 3 3 7l4 4"/></svg><span>撤销调整</span></button>
+              </div>
+              <div class="studio-shortcuts" aria-hidden="true"><span><kbd>空格</kbd> 按住看原图</span><span><kbd>Ctrl</kbd> + 滚轮缩放</span></div>
+              <div class="preview-apply-state">
+                <p id="application-state" class="application-state">正在试穿</p>
+                <div id="appearance-status"><p id="status" role="status"></p></div>
+                <button id="bright-wallpaper-tip" class="ghost-link bright-wallpaper-tip" type="button" hidden>亮色壁纸 · 一键护眼遮罩 (48%)</button>
+              </div>
+              <div class="settings-actions">
+                <button id="appearance-more" type="button" popovertarget="appearance-menu" aria-label="更多外观操作" title="更多操作"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h.1M10 10h.1M16 10h.1" stroke-linecap="round" stroke-width="2.7"/></svg></button>
+                <div id="appearance-menu" popover>
+                <button id="undo-apply" class="ghost" hidden>撤回上次应用</button>
+                <button id="save-as-theme" type="button" class="ghost" title="另存当前预览到我的主题（Ctrl+S）"><span>另存主题</span><kbd class="kbd-hint" aria-hidden="true">Ctrl+S</kbd></button>
+                <button id="save-preview-theme" title="保存到当前主题（Ctrl+S）" hidden><span>保存到当前主题</span><kbd class="kbd-hint" aria-hidden="true">Ctrl+S</kbd></button>
+                <button id="copy-look" type="button" class="ghost">复制调色参数</button>
+                <button id="paste-look" type="button" class="ghost" disabled>粘贴调色参数</button>
+                <button id="restore" class="ghost">恢复默认</button>
+                </div>
+                <button id="repair-wallpaper" type="button" hidden>重新定位壁纸</button>
+                <button id="apply" class="primary" title="立即应用到 Codex（Ctrl+Enter）">
+                  <svg class="ui-icon" viewBox="0 0 28 28" aria-hidden="true"><path d="m4 11 19-7-7 19-4-8Z" fill="white" stroke="white" stroke-linejoin="round"/><path d="M12 15 23 4" stroke="#8b72df" stroke-width="1.6"/><path d="m7 17-4 4m8-1-3 4" stroke="#ffdc88"/></svg>
+                  <span>应用到 Codex</span>
+                  <kbd class="kbd-hint" aria-hidden="true">Ctrl+↵</kbd>
+                </button>
+              </div>
+            </div>
+        </div>
+
+        <div id="panel-library" class="library-page" role="tabpanel" aria-labelledby="tab-library" tabindex="0" hidden>
+          <div id="library-status"></div>
+          <div class="library-subtabs" role="tablist" aria-label="主题库分区">
+            <button id="subtab-builtin" type="button" role="tab" aria-selected="true" data-library-pane="builtin">内置皮肤 <span id="subtab-builtin-badge" class="subtab-badge"></span></button>
+            <button id="subtab-downloaded" type="button" role="tab" aria-selected="false" data-library-pane="downloaded">已下载皮肤 <span id="subtab-downloaded-badge" class="subtab-badge"></span></button>
+            <button id="subtab-community" type="button" role="tab" aria-controls="community-pane" aria-selected="false" data-library-pane="community">社区图库</button>
+            <button id="subtab-suites" type="button" role="tab" aria-selected="false" data-library-pane="suites">套装与回退</button>
+            <button id="subtab-mine" type="button" role="tab" aria-selected="false" data-library-pane="mine">我的主题 <span id="subtab-mine-badge" class="subtab-badge"></span></button>
+          </div>
+
+          <section class="skin-panel" data-library-panel="suites" hidden>
+            <div class="section-row"><h2>主题套装</h2><button id="suite-export">备份完整工作台</button></div>
+            <p>组合当前预览、启动动画和各应用的贴窗设置。最多保留 20 套。</p>
+            <form id="suite-form" class="settings-actions">
+              <input id="suite-name" maxlength="36" placeholder="套装名称" aria-label="套装名称" required>
+              <button class="primary" id="suite-save">保存当前组合</button>
+            </form>
+            <div id="suite-list" class="studio-list"></div>
+            <h2>最近五次调整</h2>
+            <p>自动记录更改前的外观和启动设置。删除素材前，请另存完整备份。</p>
+            <div id="suite-history" class="studio-list"></div>
+          </section>
+          <section id="community-pane" role="tabpanel" aria-labelledby="subtab-community" data-library-panel="community" hidden>
+            <iframe id="community-frame" title="社区图库"></iframe>
+          </section>
+          <section class="skin-panel" id="builtin-section" data-library-panel="builtin" aria-labelledby="built-in-title">
+            <div class="section-row">
+              <h2 id="built-in-title">内置皮肤</h2>
+              <div class="settings-actions"><button id="import-wallpaper"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM3 14l4-4 3 3 3-4 4 5M7 7h.2"/></svg>导入图片</button><button id="import-motion" title="MP4 或 WebM，最大 12 MB"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v12H3zM7 4v12m6-12v12M3 8h4m6 0h4M3 12h4m6 0h4"/></svg>导入视频</button></div>
+            </div>
+            <div class="settings-actions library-toolbar">
+              <div class="builtin-filters" id="builtin-filters" role="group" aria-label="皮肤分类">
+                <button type="button" data-builtin-filter="all" aria-pressed="true">全部</button>
+                <button type="button" data-builtin-filter="official" aria-pressed="false">主题套件</button>
+                <button type="button" data-builtin-filter="cg" aria-pressed="false">CG 壁纸</button>
+              </div>
+              <select id="art-style" aria-label="画面风格">
+                <option value="">全部风格</option><option>二次元</option><option>自然</option><option>暗色</option><option>科幻</option><option>奇幻</option><option>和风</option><option>风景</option><option>哥特</option>
+              </select>
+              <select id="card-size" aria-label="缩略图大小"><option value="128">小图</option><option value="168" selected>标准</option><option value="224">大图</option></select>
+              <input id="builtin-query" type="search" placeholder="搜索名称或风格  /" aria-label="搜索内置皮肤" aria-keyshortcuts="/">
+              <button id="builtin-clear" class="ghost" type="button" hidden>清除搜索</button>
+              <span id="builtin-count" role="status"></span>
+            </div>
+            <button type="button" id="reset-gallery" hidden>清空筛选，显示全部皮肤</button>
+            <div id="themes" class="themes" aria-label="内置皮肤"></div>
+            <div class="settings-actions theme-actions">
+              <button id="community-jump" class="community-entry">独立窗口打开社区</button>
+              <details class="library-more">
+                <summary>更多工具</summary>
+                <div class="settings-actions">
+                  <button id="import-preset">导入主题包</button>
+                  <button id="export-preset">导出主题包</button>
+                  <button id="community-import">导入社区壁纸包</button>
+                  <button id="export-library">备份皮肤库</button>
+                  <button id="export-full">备份完整工作台</button>
+                  <button id="import-library">恢复备份</button>
+                  <button id="rollback-backup" hidden>撤回上次完整恢复</button>
+                  <button id="materials-open">素材管理</button>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="skin-panel" id="downloaded-section" data-library-panel="downloaded" aria-labelledby="downloaded-title" hidden>
+            <div class="section-row">
+              <h2 id="downloaded-title">已下载皮肤</h2>
+              <div class="settings-actions">
+                <button id="downloaded-delete" hidden>删除勾选的皮肤</button>
+                <button id="downloaded-star-many" hidden>收藏所选</button>
+                <button id="downloaded-select-visible" hidden>勾选可见皮肤</button>
+                <button id="downloaded-manage" aria-pressed="false">管理</button>
+              </div>
+            </div>
+            <div class="settings-actions library-toolbar downloaded-filters">
+              <input id="downloaded-query" type="search" placeholder="搜索已下载皮肤" aria-label="搜索已下载皮肤">
+              <label class="checkbox-label"><input id="downloaded-favorites" type="checkbox"> 只看收藏</label>
+              <label class="checkbox-label"><input id="downloaded-motion" type="checkbox"> 只看动态壁纸</label>
+              <select id="downloaded-sort" aria-label="已下载皮肤排序">
+                <option value="recent">最近下载</option>
+                <option value="name">按名称</option>
+                <option value="favorite">收藏优先</option>
+              </select>
+              <button id="downloaded-clear-filters" class="ghost" type="button" hidden>清除筛选</button>
+            </div>
+            <p id="downloaded-empty" hidden>没有符合条件的已下载皮肤。</p>
+            <div id="downloaded-welcome" class="settings-actions" hidden>
+              <p>社区主题下载后会出现在这里。</p>
+              <button id="downloaded-browse" class="soft-accent" type="button">浏览社区图库</button>
+            </div>
+            <div id="downloaded-themes" class="themes"></div>
+          </section>
+
+          <section class="skin-panel" id="mine-section" data-library-panel="mine" aria-labelledby="library-title" hidden>
+            <div class="section-row">
+              <h2 id="library-title">我的主题</h2>
+            </div>
+            <div class="section-row library-toolbar library-toolbar--save">
+              <div class="library-save-group">
+                <input id="library-name" maxlength="60" placeholder="输入主题名称" aria-label="主题名称">
+                <button id="library-save" class="soft-accent">另存当前预览</button>
+              </div>
+              <div class="library-batch-group">
+                <button id="library-update">更新所选</button>
+                <button id="library-rename">重命名</button>
+                <button id="library-delete" class="ghost">删除所选</button>
+                <button id="library-star-many" hidden>收藏所选</button>
+                <button id="assign-group" hidden>移动到分组</button>
+                <button id="show-bin" type="button">回收站</button>
+              </div>
+            </div>
+            <div class="settings-actions library-toolbar">
+              <button id="batch-images" type="button">批量导入图片</button>
+              <select id="group-filter" aria-label="主题分组"><option value="">全部分组</option></select>
+              <select id="tone-filter" aria-label="按主题主色筛选"><option value="">全部色调</option><option value="warm">暖色</option><option value="cool">冷色</option><option value="neutral">中性色</option></select>
+              <input id="library-query" type="search" placeholder="按名称搜索我的主题" aria-label="搜索我的主题">
+              <label class="checkbox-label"><input id="library-favorites" type="checkbox"> 只看收藏</label>
+              <label class="checkbox-label"><input id="library-motion" type="checkbox"> 只看动态壁纸</label>
+              <select id="library-sort" aria-label="我的主题排序">
+                <option value="manual">自定义拖拽</option>
+                <option value="recent">最近保存</option><option value="name">按名称</option><option value="favorite">收藏优先</option>
+              </select>
+              <button id="library-select-visible">全选可见</button>
+              <button id="library-clear-selection" class="ghost">清空</button>
+              <button id="library-clear-filters" class="ghost" type="button" hidden>清除筛选</button>
+            </div>
+            <p id="library-count" aria-live="polite"></p>
+            <details id="import-summary" hidden><summary></summary><ul></ul></details>
+            <div id="library-list"></div>
+          </section>
+        </div>
+
+        <div id="panel-startup" role="tabpanel" aria-labelledby="tab-startup" tabindex="0" hidden>
+          <div id="startup-status"></div>
+          <section id="version-guard" class="settings" hidden><strong>客户端版本已变化 · 自动挂载已暂停</strong>
+            <p id="version-detail"></p><button id="version-confirm">确认版本并允许下次连接</button>
+          </section>
+          <div id="preferences-error" hidden role="status">启动设置读取失败 <button type="button" id="preferences-retry">重新读取</button></div>
+          <section class="settings section-row">
+            <div><strong>开机自启动</strong><p class="boot-overlay-desc">登录 Windows 后让星幕静默驻留托盘，不自动打开 Codex。</p></div>
+            <label class="checkbox-label switch-label"><input id="startup-auto-start-tray" type="checkbox" role="switch" aria-label="开机自启动" disabled><span id="login-label">读取中</span></label>
+          </section>
+          <div class="workspace startup-page">
+            <section class="settings boot-overlay-panel">
+              <h2>启动动画</h2>
+              <p class="boot-overlay-desc">工作台运行或驻留托盘时，打开下方选中的应用即可播放动画。</p>
+              <label class="checkbox-label switch-label"><input id="boot-overlay-enabled" type="checkbox" checked> 自动贴窗播放</label>
+              <div id="boot-overlay-video-drop" class="boot-overlay-video-block">
+                <div class="boot-overlay-video-head">
+                  <span class="boot-overlay-subhead" title="切换内置动画时分别记忆剪辑和音量">选择动画</span>
+                  <span id="startup-name" class="boot-overlay-video-name">内置动画 1</span>
+                </div>
+                <div class="startup-choice-cards" id="startup-choice-cards" role="group" aria-label="内置启动动画选择">
+                  <button type="button" class="startup-choice-card" data-startup-choice="original" aria-pressed="true">
+                    <span class="choice-thumb choice-thumb--original" aria-hidden="true">
+                      <video class="choice-thumb-video" data-src="../assets/startup-video.mp4" poster="previews/startup-video.webp" muted preload="none" playsinline></video>
+                      <span class="choice-play">▶</span>
+                    </span>
+                    <span class="choice-copy"><strong>内置动画 1</strong><small>默认开屏（含原声）</small></span>
+                  </button>
+                  <button type="button" class="startup-choice-card" data-startup-choice="alternate" aria-pressed="false">
+                    <span class="choice-thumb choice-thumb--alternate" aria-hidden="true">
+                      <video class="choice-thumb-video" data-src="../assets/startup-video-alternate.mp4" poster="previews/startup-video-alternate.webp" muted preload="none" playsinline></video>
+                      <span class="choice-play">▶</span>
+                    </span>
+                    <span class="choice-copy"><strong>内置动画 2</strong><small>备选开屏（含原声）</small></span>
+                  </button>
+                </div>
+                <label class="sr-only" for="builtin-startup">内置动画</label>
+                <select id="builtin-startup" hidden>
+                  <option value="original">内置动画 1</option>
+                  <option value="alternate">内置动画 2</option>
+                  <option value="custom" hidden>自定义视频</option>
+                </select>
+                <div class="settings-actions boot-overlay-video-actions">
+                  <button id="import-video" type="button">选择自定义视频</button>
+                  <button id="reset-video" class="ghost" type="button">还原内置</button>
+                  <button id="preview-video" class="soft-accent" type="button">剪辑与预览</button>
+                </div>
+                <p class="boot-overlay-drop-hint">拖入 MP4、MOV 或 WMV 视频即可替换。每段视频单独记住剪辑和音量。</p>
+                <button id="repair-startup" type="button" hidden>重新定位启动视频</button>
+              </div>
+              <div id="boot-overlay-apps" class="boot-overlay-apps" aria-label="贴窗目标应用列表"></div>
+              <div class="boot-overlay-custom-add">
+                <span class="boot-overlay-subhead">自定义进程白名单（最多 12 个）</span>
+                <div class="boot-overlay-custom-add-row">
+                  <input id="boot-overlay-custom-proc" type="text" maxlength="48" placeholder="进程名（如 cursor、code）" aria-label="自定义应用进程名">
+                  <input id="boot-overlay-custom-label" type="text" maxlength="40" placeholder="显示名称（可选）" aria-label="自定义应用显示名称">
+                  <button id="boot-overlay-add-custom" type="button">添加进程</button>
+                  <button id="boot-overlay-pick-exe" class="ghost" type="button">选择 EXE</button>
+                </div>
+              </div>
+              <h3 class="playback-heading">画面与播放</h3>
+              <div class="boot-overlay-options">
+                <label class="checkbox-label switch-label"><input id="boot-overlay-welcome-enabled" type="checkbox" checked> 显示原生高清动态欢迎语（各应用可单独改文案）</label>
+                <div id="boot-overlay-welcome-group" class="boot-overlay-inline-row">
+                  <label for="boot-overlay-welcome-position">欢迎语位置</label>
+                  <select id="boot-overlay-welcome-position">
+                    <option value="top">顶部居中（默认）</option>
+                    <option value="top-right">右上角（避让画面文字）</option>
+                    <option value="bottom">底部居中</option>
+                  </select>
+                </div>
+                <div class="boot-overlay-inline-row">
+                  <label for="boot-overlay-fit-mode">画面适配策略</label>
+                  <select id="boot-overlay-fit-mode">
+                    <option value="smart">智能防裁字（窄窗完整居中，推荐）</option>
+                    <option value="cover">铺满裁切（全屏沉浸）</option>
+                    <option value="contain">完整居中（永不裁切字幕）</option>
+                  </select>
+                </div>
+                <label class="studio-field">动画时长<select id="smart-finish"><option value="full">完整播放</option><option value="smart">窗口稳定后淡出 · 至少播放 3 秒</option></select></label>
+                <label class="studio-field">重复启动跳过<select id="boot-cooldown"><option value="0">每次播放</option><option value="30">30 秒内</option><option value="300">5 分钟内</option><option value="86400">24 小时内</option></select></label>
+                <label class="checkbox-label switch-label"><input id="boot-overlay-random-video" type="checkbox"> 每次触发随机轮播开屏视频（内置 + 已导入视频）</label>
+                <div class="boot-overlay-inline-row">
+                  <label for="boot-overlay-max-duration">最长播放时长</label>
+                  <select id="boot-overlay-max-duration">
+                    <option value="0">完整播放（默认）</option>
+                    <option value="3">3 秒后淡出</option>
+                    <option value="5">5 秒后淡出</option>
+                    <option value="6">6 秒后淡出</option>
+                    <option value="8">8 秒后淡出</option>
+                    <option value="10">10 秒后淡出</option>
+                    <option value="15">15 秒后淡出</option>
+                  </select>
+                </div>
+                <label class="checkbox-label switch-label"><input id="boot-overlay-click-skip" type="checkbox" checked> 播开屏时点击画面或按 Esc 跳过</label>
+                <label class="checkbox-label switch-label"><input id="boot-overlay-progress-bar" type="checkbox"> 播开屏时在底边显示极细进度条</label>
+                <label class="checkbox-label switch-label"><input id="boot-overlay-keep-ambient" type="checkbox"> 播完保留低透明度点击穿透动态背景</label>
+                <div id="boot-overlay-ambient-group" class="boot-overlay-ambient-group" hidden>
+                  <div class="boot-overlay-inline-row">
+                    <label for="boot-overlay-ambient-style">阅读可读性遮罩</label>
+                    <select id="boot-overlay-ambient-style">
+                      <option value="vignette">中心护眼暗角（推荐）</option>
+                      <option value="dark-veil">暗色柔光遮罩</option>
+                      <option value="uniform">整屏柔和叠加</option>
+                    </select>
+                  </div>
+                  <label class="checkbox-label switch-label"><input id="boot-overlay-ambient-skip-codex" type="checkbox" checked> Codex 使用深度换肤时跳过背景浮层</label>
+                  <label for="boot-overlay-ambient-opacity">背景浮层透明度 <output id="boot-overlay-ambient-opacity-value" for="boot-overlay-ambient-opacity">12%</output></label>
+                  <input id="boot-overlay-ambient-opacity" type="range" min="5" max="40" value="12">
+                </div>
+              </div>
+              <p id="boot-overlay-hint" class="boot-overlay-hint" role="status"></p>
+            </section>
+
+            <div class="startup-column">
+            <section class="settings launch-options">
+              <h2>客户端与自动化</h2>
+              <p id="desktop-client-path" role="status">启动时自动检测 ChatGPT 或 Codex。</p>
+              <div class="settings-actions desktop-client-actions">
+                <button id="desktop-scan" type="button">检测位置</button>
+                <button id="desktop-manual" type="button">手动选择 EXE</button>
+                <button id="desktop-auto" class="ghost" type="button" hidden>恢复自动检测</button>
+              </div>
+              <div class="launch-audio-block">
+                <label class="checkbox-label switch-label"><input id="startup-auto-random" type="checkbox"> 每次启动随机换肤</label>
+                <label class="checkbox-label switch-label"><input id="startup-video-power-saver" type="checkbox" checked> 动态壁纸省电守护（锁屏或使用电池时自动暂停）</label>
+                <div class="rotate-options-field">
+                  <label>定时自动轮播
+                    <select id="startup-auto-rotate-minutes">
+                      <option value="0">关闭</option>
+                      <option value="30">每 30 分钟</option>
+                      <option value="60">每 60 分钟</option>
+                      <option value="120">每 120 分钟</option>
+                    </select>
+                  </label>
+                  <label>随机 / 轮播范围
+                    <select id="startup-auto-rotate-scope">
+                      <option value="all">全部皮肤（内置 + 主题库）</option>
+                      <option value="builtin">仅内置皮肤</option>
+                      <option value="library">仅主题库（我的 + 已下载）</option>
+                      <option value="favorites">仅收藏主题</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="global-shortcut-field">
+                  <label class="checkbox-label switch-label"><input id="focus-dim" type="checkbox"> 专注模式</label>
+                  <p class="boot-overlay-desc">使用时调暗壁纸，空闲或切出窗口后恢复。</p>
+                  <div class="studio-fields"><label>调暗比例 %<input id="dim-strength" type="number" min="10" max="75" value="38"></label><label>空闲恢复 · 秒<input id="dim-seconds" type="number" min="5" max="300" value="15"></label></div>
+                  <label class="checkbox-label switch-label"><input id="startup-global-shortcuts" type="checkbox"> 启用全局快捷键（默认关闭）</label>
+                  <p id="global-shortcut-hint" class="global-shortcut-hint" role="status">关闭状态 · 开启后可用 Ctrl+Alt+S 开关皮肤、Ctrl+Alt+R 随机换肤</p>
+                  <p class="boot-overlay-desc" id="picker-hint">Alt + Shift + S 打开快速换肤面板</p>
+                  <details class="shortcut-editor"><summary>自定义全局快捷键</summary>
+                    <div id="key-fields"></div><button id="keys-save" type="button">保存快捷键</button>
+                    <button id="keys-reset" type="button">恢复默认</button>
+                  </details>
+                </div>
+                <div class="day-night-field">
+                  <label>日间 / 夜间双外观
+                    <select id="startup-day-night-mode">
+                      <option value="off">关闭</option>
+                      <option value="system">跟随 Windows 系统深浅色</option>
+                      <option value="schedule">按时间段自动切换</option>
+                    </select>
+                  </label>
+                  <div id="day-night-config" class="day-night-config" hidden>
+                    <div id="day-night-hours" class="day-night-row" hidden>
+                      <label>日间开始
+                        <select id="startup-day-start-hour"></select>
+                      </label>
+                      <label>夜间开始
+                        <select id="startup-night-start-hour"></select>
+                      </label>
+                    </div>
+                    <div class="day-night-row">
+                      <label>日间外观
+                        <select id="startup-day-theme"></select>
+                      </label>
+                      <label>夜间外观
+                        <select id="startup-night-theme"></select>
+                      </label>
+                    </div>
+                    <p id="day-night-hint" class="day-night-hint" role="status"></p>
+                  </div>
+                </div>
+                <div class="cdp-port-field">
+                  <label for="startup-cdp-port">CDP 调试端口</label>
+                  <div class="cdp-port-controls">
+                    <input id="startup-cdp-port" type="number" min="1024" max="65535" value="9229" inputmode="numeric" aria-label="CDP 调试端口号">
+                    <button id="check-cdp-port" type="button">检测端口</button>
+                  </div>
+                  <p id="cdp-port-hint" class="cdp-port-hint" role="status" hidden></p>
+                </div>
+              </div>
+            </section>
+
+            <section class="settings startup-audio">
+              <h2>声音与免打扰</h2>
+              <div class="volume-head">
+                <label for="boot-overlay-volume">开屏音量 <output id="boot-overlay-volume-value" for="boot-overlay-volume">85%</output></label>
+                <button type="button" id="measure-volume" title="静音采样当前视频，按平均响度估算全局音量">自动校准音量</button>
+              </div>
+              <input id="boot-overlay-volume" type="range" min="0" max="100" value="85">
+              <small id="measure-note" role="status"></small>
+              <label class="checkbox-label switch-label"><input id="boot-overlay-skip-fullscreen" type="checkbox" checked> 全屏游戏或演示时跳过开屏</label>
+              <label class="checkbox-label switch-label"><input id="boot-overlay-mute-meeting" type="checkbox" title="腾讯会议、Zoom、Teams、OBS 等"> 会议或录屏时静音播放</label>
+              <label class="checkbox-label switch-label"><input id="boot-overlay-quiet-enabled" type="checkbox"> 定时静音</label>
+              <div id="boot-overlay-quiet-group" class="boot-overlay-quiet-group" hidden>
+                <div class="boot-overlay-quiet-row">
+                  <label>开始 <select id="boot-overlay-quiet-start"></select></label>
+                  <label>结束 <select id="boot-overlay-quiet-end"></select></label>
+                </div>
+              </div>
+            </section>
+            <section class="settings startup-diagnostics-panel">
+              <details class="startup-diagnostics" open>
+                <summary>最近启动记录与耗时诊断</summary>
+                <div id="startup-comparison" hidden>
+                  <table class="startup-comparison">
+                    <caption>已交接记录的中位耗时</caption>
+                    <thead><tr><th scope="col">启动方式</th><th scope="col">皮肤应用耗时</th><th scope="col">总耗时</th></tr></thead>
+                    <tbody id="startup-comparison-body"></tbody>
+                  </table>
+                  <label>筛选 <select id="startup-history-filter">
+                    <option value="all">全部记录</option>
+                    <option value="cold">冷启动</option>
+                    <option value="warm">复用启动</option>
+                    <option value="other">其他启动</option>
+                  </select></label>
+                </div>
+                <div class="settings-actions startup-history-bar">
+                  <label id="startup-history-label" hidden>选择记录 <select id="startup-history"></select></label>
+                  <button id="export-startup-record" type="button" hidden>导出此记录</button>
+                  <button id="export-startup-history" type="button" hidden>导出全部记录</button>
+                </div>
+                <p id="startup-diagnostic-status">暂无启动记录。</p>
+                <p id="startup-diagnostic-issue" hidden></p>
+                <div class="settings-actions">
+                  <button id="retry-launch" type="button" hidden>重试实际启动</button>
+                  <button id="retry-skin" type="button" hidden>重新应用皮肤</button>
+                </div>
+                <div id="startup-kpi" class="startup-kpi" hidden>
+                  <div class="kpi-card"><span>客户端就绪</span><strong id="kpi-client" class="tabular-nums">—</strong></div>
+                  <div class="kpi-card"><span>皮肤应用</span><strong id="kpi-skin" class="tabular-nums">—</strong></div>
+                  <div class="kpi-card"><span>启动总耗时</span><strong id="kpi-total" class="tabular-nums">—</strong></div>
+                </div>
+                <div id="startup-timeline" class="startup-timeline" hidden>
+                  <div id="startup-timeline-bar" class="startup-timeline-bar" aria-hidden="true"></div>
+                  <div id="startup-timeline-legend" class="startup-timeline-legend"></div>
+                </div>
+                <dl id="startup-diagnostic-times" hidden>
+                  <dt>客户端就绪</dt><dd id="diagnostic-client"></dd>
+                  <dt>皮肤应用</dt><dd id="diagnostic-skin"></dd>
+                  <dt>启动总耗时</dt><dd id="diagnostic-total"></dd>
+                </dl>
+              </details>
+              <details class="overlay-events-box" open>
+                <summary>无感贴窗近期触发记录</summary>
+                <div class="settings-actions overlay-events-actions">
+                  <button id="overlay-events-refresh" type="button">刷新记录</button>
+                  <button id="overlay-events-clear" class="ghost" type="button">清空记录</button>
+                </div>
+                <div id="overlay-events-summary" class="overlay-events-summary" hidden>
+                  <div class="kpi-card"><span>近期触发</span><strong id="overlay-stat-total" class="tabular-nums">0 次</strong></div>
+                  <div class="kpi-card"><span>完整 / 跳过</span><strong id="overlay-stat-outcomes" class="tabular-nums">0 / 0</strong></div>
+                  <div class="kpi-card"><span>平均时长</span><strong id="overlay-stat-avg" class="tabular-nums">—</strong></div>
+                  <div class="kpi-card" id="overlay-stat-failed-card"><span>播放异常</span><strong id="overlay-stat-failed" class="tabular-nums">0 次</strong></div>
+                </div>
+                <p id="overlay-events-empty" class="boot-overlay-hint">尚无贴窗触发记录，打开已勾选应用或点击「贴窗预览」后将自动记入。</p>
+                <ul id="overlay-events-list" class="overlay-events-list"></ul>
+              </details>
+            </section>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="workbench-toast" class="workbench-toast" aria-hidden="true"></div>
+
+  <dialog id="materials-dialog" aria-labelledby="materials-title">
+    <header class="section-row"><h2 id="materials-title">素材管理</h2><form method="dialog"><button class="ghost">关闭</button></form></header>
+    <p id="materials-state" role="status"></p>
+    <div class="settings-actions material-filters">
+      <label>筛选
+        <select id="materials-filter">
+          <option value="all">全部素材</option><option value="image">图片</option>
+          <option value="motion">动态壁纸</option><option value="startup">启动视频</option>
+          <option value="missing">缺失文件</option>
+        </select>
+      </label>
+      <button id="cleanup-open" type="button">预览清理范围</button>
+    </div>
+    <ul id="materials-list" class="materials-list"></ul>
+  </dialog>
+  <dialog id="cleanup-dialog" aria-labelledby="cleanup-title">
+    <header class="section-row"><h2 id="cleanup-title">清理未使用素材</h2><form method="dialog"><button class="ghost">取消</button></form></header>
+    <p id="cleanup-summary"></p>
+    <ul id="cleanup-list" class="materials-list"></ul>
+    <button id="cleanup-commit" type="button">移到回收站</button>
+  </dialog>
+  <dialog id="maintenance-dialog" aria-labelledby="maintenance-title">
+    <header class="section-row"><h2 id="maintenance-title">关于与维护</h2><form method="dialog"><button class="ghost">关闭</button></form></header>
+    <p id="maintenance-version"></p>
+    <details id="health-center" open>
+      <summary>运行诊断</summary>
+      <dl id="health-grid"></dl>
+      <p id="health-advice" role="status"></p>
+      <ul id="health-checks" class="health-checks" hidden aria-label="体检结果列表"></ul>
+      <div class="settings-actions">
+        <button id="health-diagnose" class="soft-accent" type="button">一键运行体检</button>
+        <button id="health-refresh" type="button">刷新状态</button>
+        <button id="health-export" type="button">导出脱敏报告</button>
+      </div>
+      <small>仅保存到本机，不含文件名、路径、聊天内容或原始日志。</small>
+    </details>
+    <fieldset class="safety-options">
+      <legend>工作台性能</legend>
+      <select id="perf-mode" aria-label="工作台性能模式">
+        <option value="auto">自动 · 根据电源与可用内存调整</option>
+        <option value="eco">节能 · 减少同时播放的视频</option>
+        <option value="balanced" selected>均衡 · 兼容优先</option>
+        <option value="gpu">高性能 · 尝试 GPU 加速</option>
+      </select>
+      <small id="perf-note" role="status">解码设置在完全退出工作台后生效。</small>
+    </fieldset>
+    <fieldset class="safety-options">
+      <legend>启动与退出保护</legend>
+      <label><input id="safe-next" type="checkbox"> 下次以安全模式启动一次</label>
+      <label><input id="clean-exit" type="checkbox"> 从托盘退出时尝试还原客户端外观</label>
+      <small>安全模式不连接客户端。退出清理不会关闭客户端或调试端口。</small>
+      <span id="safety-error" role="status"></span>
+    </fieldset>
+    <p id="maintenance-path"></p>
+    <div class="settings-actions">
+      <button id="data-folder" type="button">打开数据目录</button>
+      <button id="export-diagnostics" type="button">导出启动诊断</button>
+      <button id="open-crash-log" type="button" hidden>打开错误日志</button>
+    </div>
+    <div class="settings-actions">
+      <button id="check-update" type="button">检查更新</button>
+      <button id="download-update" class="primary" type="button" hidden>下载新版安装包</button>
+      <button id="run-update-installer" class="primary" type="button" hidden>立即启动安装</button>
+      <button id="open-release" type="button">打开发行页</button>
+    </div>
+    <p id="maintenance-state" role="status"></p>
+    <details id="release-notes-box" class="release-notes-box" hidden>
+      <summary id="release-notes-summary">查看更新内容</summary>
+      <pre id="release-notes-body" class="release-notes-body"></pre>
+    </details>
+    <section class="shortcut-cheatsheet" aria-label="快捷键一览">
+      <h3>快捷键</h3>
+      <dl class="shortcut-grid">
+        <dt><kbd>Ctrl</kbd>+<kbd>Enter</kbd></dt><dd>立即应用到 Codex</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>S</kbd></dt><dd>保存或另存当前主题</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></dt><dd>撤销 / 重做外观调色参数</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>V</kbd></dt><dd>粘贴剪贴板图片设为壁纸</dd>
+        <dt><kbd>按住 Space</kbd></dt><dd>临时隐藏模拟界面看纯壁纸</dd>
+        <dt><kbd>方向键</kbd> / <kbd>Shift</kbd></dt><dd>微调二维构图焦点</dd>
+        <dt><kbd>双击构图盘</kbd></dt><dd>还原构图居中（50% / 50%）</dd>
+        <dt><kbd>Esc</kbd></dt><dd>关闭弹窗或清空当前搜索</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd></dt><dd>全局开关皮肤（需在启动页开启全局快捷键）</dd>
+        <dt><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></dt><dd>全局立即随机换肤（需在启动页开启全局快捷键）</dd>
+      </dl>
+    </section>
+  </dialog>
+  <dialog id="save-theme-dialog" aria-labelledby="save-theme-title">
+    <form method="dialog">
+      <h2 id="save-theme-title">另存为我的主题</h2>
+      <input id="save-theme-name" aria-label="主题名称" maxlength="60" placeholder="输入主题名称" required>
+      <div class="settings-actions">
+        <button id="cancel-save-theme" class="ghost" type="button">取消</button>
+        <button value="save" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="group-box" aria-label="移动到分组"><form method="dialog">
+    <h2>移动到分组</h2><input id="group-name" list="group-names" maxlength="24" placeholder="输入组名，留空移出分组" aria-label="组名"><datalist id="group-names"></datalist>
+    <button value="save">保存</button><button value="cancel">取消</button>
+  </form></dialog>
+  <dialog id="bin-box" aria-label="主题回收站"><form method="dialog" class="section-row"><h2>回收站</h2><button>关闭</button></form>
+    <p>保留最近 10 批删除的主题，恢复后不会重设昼夜计划。</p>
+    <button id="undo-batch">撤销最近一次删除</button><div id="bin-rows"></div>
+  </dialog>
+  <img id="hover-art" alt="" hidden>
+  <dialog id="confirm-delete-dialog" aria-labelledby="confirm-delete-title">
+    <h2 id="confirm-delete-title">确认删除主题</h2>
+    <p id="confirm-delete-summary"></p>
+    <ul id="confirm-delete-list" class="confirm-delete-list"></ul>
+    <div class="settings-actions">
+      <button id="cancel-delete" class="ghost" type="button">取消</button>
+      <button id="confirm-delete" class="danger" type="button">删除</button>
+    </div>
+  </dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-title">
+    <header class="section-row"><h2 id="backup-title">恢复皮肤库备份</h2></header>
+    <p id="backup-summary"></p>
+    <ul id="backup-items" aria-label="将导入的主题"></ul>
+    <label id="backup-opacity-option" class="checkbox-label"><input id="backup-opacity" type="checkbox"> 恢复备份中的透明度预设</label>
+    <div class="settings-actions">
+      <button id="cancel-backup" class="ghost" type="button">取消</button>
+      <button id="confirm-backup" type="button" class="primary">导入</button>
+    </div>
+  </dialog>
+  <dialog id="rename-dialog" aria-labelledby="rename-title">
+    <form method="dialog">
+      <h2 id="rename-title">重命名皮肤</h2>
+      <input id="rename-value" aria-label="皮肤名称" maxlength="60" required>
+      <div class="settings-actions">
+        <button id="cancel-rename" class="ghost" type="button">取消</button>
+        <button value="save" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="studio-scene" aria-labelledby="scene-title">
+    <form id="scene-form">
+      <header><h2 id="scene-title">情景模式</h2><button type="button" id="scene-close" aria-label="取消并关闭"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></header>
+      <p>切换情景会暂时调整显示效果，保留每张壁纸的原有参数。</p>
+      <div id="scene-choices" role="radiogroup" aria-labelledby="scene-title"></div>
+      <div id="scene-clock" hidden>
+        <label>夜间开始<input id="scene-from" type="time" required value="22:00"></label>
+        <label>夜间结束<input id="scene-to" type="time" required value="07:00"></label>
+        <label><input id="scene-battery" type="checkbox" checked> 使用电池时优先节能</label>
+      </div>
+      <footer><small id="scene-hint" role="status"></small><button class="primary" id="confirm-scene" type="submit">启用情景</button></footer>
+    </form>
+  </dialog>
+  <dialog id="video-dialog" aria-labelledby="video-title">
+    <header class="section-row">
+      <h2 id="video-title"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><path d="m8 7 5 3-5 3Z"/></svg>启动片段</h2>
+      <small id="frame-meter" hidden></small>
+      <button id="close-video" class="ghost" type="button" aria-label="关闭启动片段" title="关闭 (Esc)"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+    </header>
+    <div class="clip-screen">
+      <video id="startup-preview-media" controls playsinline preload="metadata"></video>
+      <button id="cut-replay" type="button" hidden>↻ 重播片段</button>
+    </div>
+    <div class="clip-meter">
+      <span id="cut-duration">读取视频中…</span>
+      <div class="clip-scrubber">
+        <div class="clip-track" aria-hidden="true"><canvas id="clip-wave" width="1400" height="68"></canvas><i id="cut-region"></i><b id="cut-cursor"></b></div>
+        <input id="cut-seek" type="range" min="0" max="1" step="0.01" value="0" disabled
+          aria-label="视频位置（秒）" title="拖动或用方向键定位，定位后暂停">
+        <div class="cut-handle" id="trim-in" role="slider" tabindex="0" aria-label="拖动起点" title="拖动起点 · 方向键微调"></div>
+        <div class="cut-handle" id="trim-out" role="slider" tabindex="0" aria-label="拖动终点" title="拖动终点 · 方向键微调"></div>
+      </div>
+      <button id="frame-back" type="button" title="上一帧" aria-label="上一帧"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4v12m12-12-9 6 9 6Z"/></svg></button>
+      <span id="cut-time" aria-hidden="true">0.00 秒</span>
+      <button id="frame-next" type="button" title="下一帧" aria-label="下一帧"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16 4v12M4 4l9 6-9 6Z"/></svg></button>
+      <button type="button" id="cut-source" class="ghost">播放原片</button>
+    </div>
+    <div class="cut-grid">
+      <label>起点 · 秒<input id="cut-start" type="number" min="0" max="3600" step="0.01" value="0"></label>
+      <label>终点 · 秒<input id="cut-end" type="number" min="0" max="3600.5" step="0.01" placeholder="片尾"></label>
+      <label>播放速度<select id="cut-speed"><option value="50">0.5×</option><option value="75">0.75×</option><option value="100" selected>1×</option><option value="125">1.25×</option><option value="150">1.5×</option><option value="175">1.75×</option><option value="200">2×</option></select></label>
+      <label>淡入 · 秒<input id="cut-in" type="number" min="0" max="2.5" step="0.01" value="0.10"></label>
+      <label>淡出 · 秒<input id="cut-out" type="number" min="0" max="2.5" step="0.01" value="0.65"></label>
+    </div>
+    <div class="settings-actions">
+      <button id="cut-mark-in"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4v14h4m-1-7h9m-4-4 4 4-4 4"/></svg>标记起点</button>
+      <button id="cut-mark-out"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3h4v14h-4m1-7H4m4-4-4 4 4 4"/></svg>标记终点</button>
+      <button id="cut-reset">重置</button>
+      <button id="cut-play"><svg class="ui-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5 16 10 5 16.5Z"/></svg>预览片段</button>
+      <button id="cut-save" class="primary">保存剪辑</button>
+    </div>
+    <div class="clip-status"><p id="video-info" role="status"></p><button type="button" id="clip-discard" hidden>还原已保存</button></div>
+  </dialog>
+</body>
+</html>

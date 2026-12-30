@@ -1,0 +1,103 @@
+/* Pigment follows the wallpaper. Keep the luminance stable for white captions. */
+#atelier {
+  --art-hue:255;
+  --art-ink:oklch(45% .135 calc(var(--art-hue) + 15));
+  --art-color:oklch(53% .158 calc(var(--art-hue) + 15));
+  --art-line:oklch(68% .14 calc(var(--art-hue) + 15));
+  --art-paper:oklch(96% .025 calc(var(--art-hue) + 15));
+  --art-edge:oklch(84% .07 calc(var(--art-hue) + 15));
+}
+#atelier .app-sidebar .workbench-tabs button[aria-selected=true],
+#atelier #panel-appearance #preview-scene-tabs button[aria-pressed=true],
+#atelier #panel-appearance .quick-groups button[aria-pressed=true]{color:var(--art-ink)}
+#atelier #panel-appearance #apply:not([data-result]){
+  background:linear-gradient(112deg,var(--art-ink),var(--art-color) 68%,color-mix(in srgb,var(--art-color),#a886d4 20%));
+  border-color:var(--art-ink);box-shadow:0 3px 0 color-mix(in srgb,var(--art-ink),#190f47 22%),0 6px 12px #33205215,inset 0 1px #ffffff50;
+}
+#atelier #panel-appearance #apply:enabled:active:not([data-result]){box-shadow:0 1px 0 var(--art-ink)}
+#atelier #panel-appearance #appearance-controls input[type=range]::-webkit-slider-runnable-track {
+  background:linear-gradient(90deg,var(--art-color),var(--art-line) var(--range-progress,50%),#eae6f3 var(--range-progress,50%));
+}
+#atelier #panel-appearance #appearance-controls input[type=range]::-webkit-slider-thumb{border-color:var(--art-color)}
+#atelier #panel-appearance #quick-themes .quick-theme[aria-pressed=true]{outline-color:var(--art-color)}
+#atelier .stage-scroll>#panel-appearance:not([hidden]){position:relative}
+#atelier #tune-divider{
+  position:absolute;z-index:4;top:3%;bottom:10%;width:14px;
+  right:calc(var(--tune-width) + var(--gutter)/2 - 7px);cursor:col-resize;touch-action:none;
+  display:flex;align-items:center;justify-content:center;border:0;background:none;outline:none;
+}
+#atelier #tune-divider::before{content:"";height:34px;width:4px;background:#8674ad45;border-radius:4px}
+#atelier #tune-divider:is(:focus-visible,:hover)::before,#atelier.tune-resizing #tune-divider::before{background:var(--art-color);height:58px}
+#atelier #tune-divider[aria-disabled=true],#atelier .preview-wide #tune-divider{display:none}
+#atelier.tune-resizing,#atelier.tune-resizing *{cursor:col-resize!important;user-select:none;transition:none!important}
+#atelier #panel-appearance .preview-tools #studio-scene-toggle{
+  color:var(--art-ink);background:var(--art-paper);width:auto;gap:5px;padding:0 10px;margin-right:4px;
+}
+#atelier #studio-scene{box-sizing:border-box;width:min(472px,92vw);padding:22px;color:#3f3465;background:linear-gradient(153deg,#f2eeff,white 42%,#fefbff);border-color:white}
+#atelier #scene-form :is(header,footer){display:flex;justify-content:space-between;align-items:center;gap:14px}
+#atelier #scene-form h2{margin:0}
+#atelier #scene-form p{margin:7px 0 18px;font-size:13px;color:#655c81}
+#atelier #scene-form small{font-size:12px;color:#675d86;line-height:1.5}
+#atelier #scene-form #scene-close{background:none;border:none;box-shadow:none;display:grid;place-items:center;height:30px;width:30px;min-height:0;min-width:0;padding:0}
+#atelier #scene-form #scene-close:hover{background:#eae5ff}
+#atelier #scene-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#atelier #scene-choices label{
+  position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+  min-height:106px;cursor:pointer;color:#443768;line-height:1.4;
+  background:#f9f8fd;border:1px solid #eeebf6;border-radius:14px;
+}
+#atelier #scene-choices input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+#atelier #scene-choices .ui-icon{color:var(--art-color);width:22px;height:22px}
+#atelier #scene-choices strong{font-size:14px}
+#atelier #scene-choices label:hover{border-color:var(--art-edge)}
+#atelier #scene-choices label:has(:checked){color:var(--art-ink);border-color:var(--art-color);background:var(--art-paper)}
+#atelier #scene-choices label:has(:checked)::after{content:"✦";position:absolute;right:9px;top:4px;color:var(--art-color)}
+#atelier #scene-choices label:has(:focus-visible){outline:2px solid var(--art-color);outline-offset:2px}
+#atelier #scene-clock:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+#atelier #scene-clock label{display:flex;gap:6px;align-items:center;font-size:13px}
+#atelier #scene-clock label:last-child{grid-column:1/-1}
+#atelier #scene-clock input[type=time]{padding:4px 6px;width:auto;min-width:100px}
+#atelier #scene-form footer{margin-top:16px}
+#atelier #scene-form #confirm-scene{white-space:nowrap;min-width:96px;background:var(--art-ink);color:white}
+#atelier #viewport.is-quiet:popover-open:not(:has(:focus-visible)) :is(.art-buttons,.art-caption,.preview-badges,#exit-focus),
+#atelier[data-scene=immersive] #viewport.is-quiet:not(:has(:focus-visible)) :is(.art-buttons,.art-caption,.preview-badges){opacity:0;pointer-events:none}
+#atelier #video-dialog .clip-screen {max-height:max(155px,calc(100vh - 354px))}
+#atelier #video-dialog .clip-meter {
+  display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:6px 9px;margin-top:12px;
+}
+#atelier #video-dialog .clip-scrubber {grid-column:1/-1;grid-row:1;margin-inline:7px}
+#atelier #video-dialog .clip-track {height:32px;background:#f0edf9;overflow-clip-margin:2px}
+#atelier #video-dialog #clip-wave {position:absolute;inset:0;width:100%;height:100%}
+#atelier #video-dialog #cut-region {background:#a68aff3d;box-shadow:inset 0 0 0 1px #986ee9b8}
+#atelier #video-dialog #cut-cursor::before {top:-1px;bottom:-1px;left:-1px;width:2px;box-shadow:0 0 0 1px white}
+#atelier #video-dialog #cut-seek {height:34px;touch-action:none}
+#atelier #video-dialog .cut-handle {
+  position:absolute;z-index:2;top:-2px;bottom:-2px;width:13px;margin-left:-6.5px;
+  background:#7754ce;border-radius:5px;box-shadow:0 1px 3px #51309c38;touch-action:none;cursor:ew-resize;
+}
+#atelier #video-dialog .cut-handle::before {content:"";position:absolute;inset:11px 5px;border-inline:1px solid #fff}
+#atelier #video-dialog .cut-handle:is(:hover,:focus-visible,:active) {background:#4e34af;outline:2px solid white;outline-offset:-3px}
+#atelier #video-dialog .clip-meter button {min-height:28px;height:28px;padding:0 8px;font-size:12px}
+#atelier #video-dialog .clip-meter :is(#frame-back,#frame-next) {width:30px;padding:0;background:#f1ebff;color:#613ab2;border:0;box-shadow:none}
+#atelier #video-dialog .clip-meter button:hover {background:#e2d7fb}
+#atelier #video-dialog #cut-time {text-align:center}
+#atelier #video-dialog .clip-status {display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:26px;margin-top:7px}
+#atelier #video-dialog #video-info {margin:0}
+#atelier #video-dialog #clip-discard {color:#6239ad;white-space:nowrap;font-size:12px;min-height:26px;padding:0 8px;background:#f2ecff;box-shadow:none;border:none}
+@media(max-height:680px),(max-width:720px) {
+  #atelier #video-dialog .clip-screen {max-height:max(136px,calc(100vh - 319px))}
+  #atelier #video-dialog .clip-meter {margin-top:8px;gap:4px}
+  #atelier #video-dialog .clip-status {margin-top:4px}
+}
+@media(max-width:980px) {
+  #atelier #panel-appearance .preview-tools #studio-scene-toggle{width:29px;padding:0;margin-right:0}
+  #atelier #studio-scene-toggle span{display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #atelier:not(.eco-mode) #panel-appearance #quick-themes .quick-theme:hover:not(:disabled) {
+    transform:perspective(480px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+    box-shadow:0 2px 7px color-mix(in srgb,var(--art-color) 35%,transparent);
+  }
+  #atelier:not(.eco-mode) #viewport :is(.art-buttons,.art-caption,.preview-badges,#exit-focus){transition:opacity .18s ease-out}
+  #atelier:not(.eco-mode) #tune-divider::before{transition:height .14s ease,background-color .14s ease}
+}

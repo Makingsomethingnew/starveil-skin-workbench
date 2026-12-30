@@ -1,0 +1,18 @@
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-rows:auto auto 1fr auto;padding:14px 16px;gap:10px;background:linear-gradient(145deg,#1c243a,#10121f);color:#eff3ff;font:13px "Microsoft YaHei UI",sans-serif}
+header{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+strong{font-size:16px;margin-right:auto}
+.search-row{display:flex}
+.search-row input{width:100%;padding:8px 12px;border-radius:10px;border:1px solid rgba(171,195,255,.24);background:rgba(13,17,30,.85);color:#eff3ff;font:13px "Microsoft YaHei UI",sans-serif;outline:none}
+.search-row input:focus{border-color:#f2afd8;box-shadow:0 0 0 2px rgba(242,175,216,.24)}
+button{border-radius:10px;color:inherit;background:#272f45;padding:7px 11px;border:1px solid transparent;cursor:pointer}
+button:hover,button[aria-pressed=true],button:focus-visible{background:#3a496b;border-color:#abc3ff}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;align-content:start;overflow:auto;scrollbar-width:thin;padding:2px}
+main button{position:relative;padding:5px 5px 8px;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+main button[data-current=true]{border-color:#89e7d4;box-shadow:0 0 0 1px rgba(137,231,212,.45)}
+main button[data-selected=true]{background:#3a496b;border-color:#f2afd8;box-shadow:0 0 0 2px rgba(242,175,216,.38)}
+.card-badge{position:absolute;top:9px;right:9px;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:700;background:rgba(12,15,28,.82);border:1px solid rgba(255,255,255,.22);color:#eff3ff}
+.card-badge[data-kind=current]{border-color:#89e7d4;color:#89e7d4}
+.card-badge[data-kind=favorite]{border-color:#f2afd8;color:#f2afd8}
+img,i{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:7px;margin-bottom:6px;background:radial-gradient(ellipse,#633345,#141324)}
+footer{font-size:12px;color:#afbed8}
