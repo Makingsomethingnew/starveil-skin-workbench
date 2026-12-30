@@ -1,0 +1,13 @@
+const assert=require("assert/strict"),build=require("../electron/health-report");
+const secret="C:\\Users\\PrivateUser\\Desktop\\private.mp4";
+const records=Array.from({length:24},()=>({video:secret,appId:secret,timing:[120,1,89,35,0],outcome:"failed",issue:secret,skinMs:secret,totalMs:500}));
+const r=build("1.1.0",{connected:true,folder:secret},{recentEvents:records,exeAvailable:true},records,102400);
+assert(!JSON.stringify(r).includes("PrivateUser"));
+assert.equal(r.memoryMiB,100);
+assert.equal(r.playback.length,15);
+assert.equal(r.recentFailures,15);
+assert.equal(r.launches.length,10);
+assert.equal(r.launches[0].skinMs,null);
+assert.equal(r.playback[0].handoffMs,0);
+assert.equal(build("1.1.0",{},{recentEvents:[{}]},[],0).playback.length,0);
+console.log("PASS health privacy, bounded history, legacy events");

@@ -1,0 +1,301 @@
+/*
+ * 550W // MOSS — 流浪地球红黑中控台主题（适配 Codex Desktop 原生生态）
+ * 直接复用 Codex 第一方 CSS 设计令牌，配合红黑雷达光晕与工程网格，支持随时热切/还原。
+ */
+
+:root[data-moss-skin="active"],
+html[data-moss-skin="active"] [data-theme],
+html[data-moss-skin="active"][data-codex-window-type="browser"] {
+  color-scheme: dark !important;
+  --moss-accent: #e52421;
+  --moss-accent-bright: #ff4b47;
+  --moss-accent-soft: rgba(229, 36, 33, 0.2);
+  --moss-obsidian: #06080d;
+  --moss-panel-bg: rgba(11, 14, 21, 0.78);
+  --moss-border: rgba(229, 36, 33, 0.28);
+  --moss-grid-line: rgba(148, 163, 184, 0.045);
+
+  /* 通用 Shadcn / Tailwind 语义色 */
+  --background: 220 35% 4%;
+  --foreground: 210 25% 94%;
+  --card: 220 30% 7%;
+  --card-foreground: 210 25% 94%;
+  --popover: 220 32% 6%;
+  --popover-foreground: 210 25% 94%;
+  --primary: 2 79% 52%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 220 20% 13%;
+  --secondary-foreground: 210 22% 92%;
+  --muted: 220 22% 11%;
+  --muted-foreground: 215 16% 64%;
+  --accent: 2 52% 22%;
+  --accent-foreground: 210 25% 96%;
+  --border: 218 18% 24%;
+  --input: 218 22% 18%;
+  --ring: 2 85% 56%;
+  --sidebar-background: 220 33% 5%;
+  --sidebar-foreground: 210 22% 92%;
+  --sidebar-primary: 2 85% 56%;
+  --sidebar-border: 2 45% 26%;
+
+  /* Codex 原生主色调与交互高亮（MOSS 警戒红） */
+  --color-accent: #e52421 !important;
+  --color-text-accent: #ff5854 !important;
+  --color-text-accent-hover: #ff8582 !important;
+  --color-text-on-accent: #ffffff !important;
+  --color-ring: rgba(229, 36, 33, 0.72) !important;
+  --color-ring-accent: rgba(229, 36, 33, 0.72) !important;
+  --color-ring-primary: rgba(229, 36, 33, 0.72) !important;
+  --color-ring-primary-soft: rgba(229, 36, 33, 0.52) !important;
+  --color-ring-primary-solid: rgba(255, 75, 71, 0.78) !important;
+  --color-ring-primary-outline: rgba(229, 36, 33, 0.65) !important;
+  --color-ring-primary-ghost: rgba(229, 36, 33, 0.55) !important;
+  --color-ring-secondary: rgba(148, 163, 184, 0.45) !important;
+  --color-token-focus-border: rgba(255, 75, 71, 0.78) !important;
+  --color-background-text-selection: rgba(229, 36, 33, 0.36) !important;
+  --color-background-attribution-highlight: rgba(229, 36, 33, 0.24) !important;
+  --color-background-tip-soft: rgba(229, 36, 33, 0.14) !important;
+  --color-background-coachmark: #c81e1c !important;
+
+  /* 表面与容器透明度令牌 */
+  --color-surface: rgba(8, 10, 16, 0.24) !important;
+  --color-surface-canvas: transparent !important;
+  --color-surface-secondary: rgba(12, 16, 24, 0.72) !important;
+  --color-surface-card: rgba(14, 18, 28, 0.78) !important;
+  --color-surface-elevated: rgba(16, 21, 32, 0.92) !important;
+  --app-color-background-surface: transparent !important;
+  --app-color-background-surface-under: transparent !important;
+  --app-shell-sidebar-docked-background: transparent !important;
+  --app-shell-panel-background: transparent !important;
+  --header-tint: rgba(7, 9, 14, 0.62) !important;
+
+  /* 边框、列表与功能控件令牌 */
+  --color-border: rgba(229, 36, 33, 0.18) !important;
+  --color-token-border: rgba(229, 36, 33, 0.18) !important;
+  --color-token-border-default: rgba(148, 163, 184, 0.18) !important;
+  --color-token-border-light: rgba(148, 163, 184, 0.10) !important;
+  --color-token-border-heavy: rgba(229, 36, 33, 0.36) !important;
+  --color-token-input-border: rgba(229, 36, 33, 0.30) !important;
+  --color-border-primary-outline: rgba(229, 36, 33, 0.34) !important;
+  --color-border-secondary-outline: rgba(148, 163, 184, 0.22) !important;
+  --color-token-side-bar-background: rgba(9, 12, 18, 0.76) !important;
+  --color-token-bg-primary: rgba(10, 14, 22, 0.74) !important;
+  --color-token-main-surface-primary: rgba(8, 11, 17, 0.38) !important;
+  --color-token-bg-secondary: rgba(13, 18, 28, 0.78) !important;
+  --color-token-bg-tertiary: rgba(16, 22, 34, 0.84) !important;
+  --color-token-dropdown-background: rgba(12, 16, 24, 0.96) !important;
+  --color-token-list-hover-background: rgba(229, 36, 33, 0.12) !important;
+  --color-token-interactive-bg-secondary-hover: rgba(229, 36, 33, 0.14) !important;
+  --color-token-interactive-bg-secondary-selected: rgba(229, 36, 33, 0.22) !important;
+  --color-background-secondary-solid-hover: rgba(229, 36, 33, 0.14) !important;
+  --color-background-secondary-soft: rgba(229, 36, 33, 0.10) !important;
+  --color-background-primary-soft: rgba(20, 24, 34, 0.84) !important;
+  --color-background-primary-soft-hover: rgba(229, 36, 33, 0.18) !important;
+  --color-background-primary-solid: #ef4444 !important;
+  --color-background-primary-solid-hover: #f87171 !important;
+  --color-text-primary-solid: #ffffff !important;
+  --color-background-control-opaque: rgba(18, 22, 32, 0.92) !important;
+
+  /* 输入框、发送按钮、气泡、代码块与终端 */
+  --color-background-composer-surface: rgba(12, 15, 22, 0.84) !important;
+  --color-background-composer-action-bar: rgba(16, 20, 30, 0.86) !important;
+  --color-background-composer-primary: #dc2626 !important;
+  --color-background-user-message: rgba(145, 24, 24, 0.38) !important;
+  --color-background-other-user-message: rgba(15, 19, 28, 0.72) !important;
+  --color-background-panel: rgba(11, 14, 22, 0.86) !important;
+  --color-background-callout-surface: rgba(16, 20, 30, 0.9) !important;
+  --color-background-execution-output: rgba(7, 10, 15, 0.9) !important;
+  --color-background-mode-toggle-track: rgba(229, 36, 33, 0.10) !important;
+  --color-background-mode-toggle-selected: rgba(229, 36, 33, 0.30) !important;
+  --color-background-home-suggestion-hover: rgba(229, 36, 33, 0.14) !important;
+  --color-codex-diff-surface: rgba(10, 14, 22, 0.88) !important;
+  --color-codex-terminal-background: rgba(6, 9, 14, 0.92) !important;
+  --color-codex-application-menu: rgba(12, 16, 24, 0.97) !important;
+  --color-codex-application-menu-selection: rgba(229, 36, 33, 0.18) !important;
+  --color-codex-drop-overlay: rgba(229, 36, 33, 0.24) !important;
+  --color-codex-drop-prompt: rgba(229, 36, 33, 0.28) !important;
+  --color-codex-editor-inline-code-background: rgba(229, 36, 33, 0.16) !important;
+  --color-token-text-code-block-background: rgba(7, 10, 16, 0.88) !important;
+  --color-token-editor-find-match-background: rgba(229, 36, 33, 0.38) !important;
+  --color-token-scrollbar-slider-background: rgba(229, 36, 33, 0.26) !important;
+  --color-token-scrollbar-slider-hover-background: rgba(255, 75, 71, 0.62) !important;
+}
+
+/* 550W // MOSS 红黑光晕与战术坐标网格 */
+html[data-moss-skin="active"] {
+  min-height: 100%;
+  background-color: var(--moss-obsidian) !important;
+  background-image:
+    radial-gradient(circle at 76% 18%, rgba(229, 36, 33, 0.16) 0%, rgba(110, 12, 14, 0.06) 36%, transparent 62%),
+    linear-gradient(125deg, rgba(6, 8, 13, 0.72) 0%, rgba(12, 15, 22, 0.42) 55%, rgba(6, 8, 13, 0.78) 100%),
+    linear-gradient(var(--moss-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--moss-grid-line) 1px, transparent 1px) !important;
+  background-position: center, center, 0 0, 0 0 !important;
+  background-size: auto, auto, 48px 48px, 48px 48px !important;
+  background-attachment: fixed, fixed, fixed, fixed !important;
+  color: #e2e8f0 !important;
+}
+
+/* 外壳与主容器全透无模糊，杜绝黑底叠层 */
+html[data-moss-skin="active"] body,
+html[data-moss-skin="active"] #root,
+html[data-moss-skin="active"] #app,
+html[data-moss-skin="active"] main,
+html[data-moss-skin="active"] [data-app-root],
+html[data-moss-skin="active"] [data-app-shell-page-surface="true"],
+html[data-moss-skin="active"] [role="main"],
+html[data-moss-skin="active"] [class*="--app-shell-left-panel-width"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  color: #e2e8f0 !important;
+}
+
+html[data-moss-skin="active"] main.bg-surface,
+html[data-moss-skin="active"] .bg-surface {
+  background-color: rgba(6, 9, 14, 0.24) !important;
+  background-image: none !important;
+}
+
+html[data-moss-skin="active"] [class*="fallbackDragRegion"] {
+  background: linear-gradient(180deg, rgba(8, 11, 17, 0.78) 0%, rgba(8, 11, 17, 0.2) 85%, transparent 100%) !important;
+}
+
+html[data-moss-skin="active"] aside.app-shell-left-panel {
+  background-color: rgba(9, 12, 18, 0.76) !important;
+  border-right: 1px solid rgba(229, 36, 33, 0.22) !important;
+  backdrop-filter: blur(16px) saturate(1.1);
+}
+
+html[data-moss-skin="active"] aside.app-shell-left-panel nav,
+html[data-moss-skin="active"] aside.app-shell-left-panel #app-shell-sidebar,
+html[data-moss-skin="active"] aside.app-shell-left-panel [class*="sidebar-navigation"] {
+  background-color: transparent !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-moss-skin="active"] nav[class*="sidebar-rail"] {
+  border-right: 1px solid rgba(229, 36, 33, 0.14) !important;
+}
+
+html[data-moss-skin="active"] [data-app-action-sidebar-thread-selected="true"] {
+  background-color: rgba(229, 36, 33, 0.16) !important;
+  box-shadow: inset 2px 0 0 rgba(255, 75, 71, 0.9);
+}
+
+html[data-moss-skin="active"] [class*="bg-surface-secondary"],
+html[data-moss-skin="active"] [class*="bg-surface-elevated"],
+html[data-moss-skin="active"] [class*="bg-background"],
+html[data-moss-skin="active"] [class*="bg-card"],
+html[data-moss-skin="active"] [class*="bg-muted"] {
+  background-color: rgba(12, 16, 24, 0.78) !important;
+}
+
+/* 统一输入区为一整块暗黑战术玻璃面板 */
+html[data-moss-skin="active"] [class*="ComposerLayoutBody"],
+html[data-moss-skin="active"] [data-composer-body] {
+  background-color: rgba(11, 14, 22, 0.84) !important;
+  border: 1px solid rgba(229, 36, 33, 0.34) !important;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.56);
+}
+
+html[data-moss-skin="active"] [class*="ComposerLayoutBody"]:focus-within,
+html[data-moss-skin="active"] [data-composer-body]:focus-within {
+  border-color: rgba(255, 75, 71, 0.72) !important;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(229, 36, 33, 0.28);
+}
+
+html[data-moss-skin="active"] [class*="ComposerLayoutFooter"],
+html[data-moss-skin="active"] [class*="ComposerLayoutInput"],
+html[data-moss-skin="active"] [class*="ContainedEditor"],
+html[data-moss-skin="active"] .ProseMirror,
+html[data-moss-skin="active"] [class*="ComposerLayoutBody"] textarea {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-moss-skin="active"] main h1,
+html[data-moss-skin="active"] main h2,
+html[data-moss-skin="active"] [class*="Greeting"] {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.92);
+}
+
+html[data-moss-skin="active"] [role="dialog"],
+html[data-moss-skin="active"] [role="menu"],
+html[data-moss-skin="active"] [data-radix-popper-content-wrapper] {
+  background-color: rgba(12, 16, 24, 0.95) !important;
+  border-color: rgba(229, 36, 33, 0.28) !important;
+  backdrop-filter: blur(18px);
+}
+
+html[data-moss-skin="active"] ::selection {
+  background: rgba(229, 36, 33, 0.44) !important;
+  color: #ffffff !important;
+}
+
+html[data-moss-skin="active"] :focus-visible {
+  outline: 1px solid rgba(255, 75, 71, 0.85) !important;
+  outline-offset: 2px;
+}
+
+html[data-moss-skin="active"] ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+html[data-moss-skin="active"] ::-webkit-scrollbar-track {
+  background: rgba(6, 8, 12, 0.56);
+}
+
+html[data-moss-skin="active"] ::-webkit-scrollbar-thumb {
+  background: rgba(229, 36, 33, 0.34);
+  border: 2px solid transparent;
+  border-radius: 99px;
+  background-clip: padding-box;
+}
+
+html[data-moss-skin="active"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 75, 71, 0.72);
+  background-clip: padding-box;
+}
+
+html[data-moss-skin="active"] pre,
+html[data-moss-skin="active"] code {
+  border-color: rgba(229, 36, 33, 0.24) !important;
+}
+
+html[data-moss-skin="active"] pre {
+  background-color: rgba(7, 10, 16, 0.88) !important;
+  border-left: 2px solid var(--moss-accent) !important;
+  backdrop-filter: blur(10px);
+}
+
+/* 顶部红黑警戒流光轨 */
+#moss-skin-top-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2147483640;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, #c81e1c 24%, #ff5a56 50%, #c81e1c 76%, transparent 100%);
+  box-shadow: 0 0 12px rgba(229, 36, 33, 0.7);
+}
+
+#moss-skin-scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483638;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(229, 36, 33, 0.05) 4px
+  );
+  opacity: 0.22;
+}

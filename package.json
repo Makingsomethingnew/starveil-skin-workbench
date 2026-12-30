@@ -1,0 +1,98 @@
+{
+  "name": "codex-moss-skin-launcher",
+  "version": "1.1.0",
+  "description": "星幕皮肤工作台 — 多应用无感贴窗开机动画守护与 Codex / ChatGPT 运行时皮肤注入器",
+  "author": "Starveil Studio",
+  "main": "electron/main.js",
+  "scripts": {
+    "tokens": "node scripts/tokens.cjs",
+    "guard": "node scripts/guard.cjs",
+    "release:local": "node scripts/local-release.cjs",
+    "test:workflow": "node scripts/test-workflow.cjs",
+    "locate": "node scripts/locate.cjs",
+    "verify:lean": "node scripts/verify-lean.cjs",
+    "verify:quick": "node scripts/verify-lean.cjs --quick",
+    "start": "electron .",
+    "start:demo": "electron . --demo",
+    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-native-overlay.ps1",
+    "dist:win": "electron-builder --win",
+    "test:merged": "node scripts/test-merged.cjs && node scripts/test-update.cjs",
+    "test:performance": "node scripts/test-performance.js",
+    "test:cdp": "node scripts/test-cdp.js",
+    "test:ui": "node scripts/test-ui-integrity.js",
+    "release:prep": "node scripts/prepare-release.js",
+    "check": "node --check electron/studio-profiles.js && node --check electron/download-queue.js && node --check electron/client-safety.js && node --check electron/main.js && node --check electron/cdp-client.js && node --check electron/codex-launcher.js && node --check electron/config-store.js && node --check electron/library-store.js && node --check electron/diagnostics-runner.js && node --check electron/skin-builder.js && node --check electron/theme-rotation.js && node --check electron/day-night-schedule.js && node --check electron/boot-overlay-config.js && node --check electron/boot-overlay-daemon.js && node --check electron/updater.js && node --check electron/tray-controller.js && node --check electron/crash-logger.js && node --check electron/media-manager.js && node --check electron/quick-picker.js && node --check electron/quick-picker-preload.js && node --check electron/workbench-utils.js && node --check electron/startup-diagnostics-panel.js && node --check electron/boot-overlay-panel.js && node --check electron/maintenance-panel.js && node --check electron/theme-preview.js && node --check electron/theme-preview-preload.js && node --check electron/smoke-video.js && node --check electron/community-gallery.js && node --check electron/community-gallery-preload.js && node --check electron/community-theme.js && node --check electron/theme-library-backup.js && node --check scripts/prepare-release.js && node --check skin/codex-moss-inject.js && node scripts/test-ui-integrity.js"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.550w.codex.sakura.launcher",
+    "productName": "星幕皮肤工作台",
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "build-safety/1.1.0"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "electron/theme-library-backup.js",
+      "native/StarveilBootOverlay.exe",
+      "assets/startup-video.mp4",
+      "assets/startup-video-alternate.mp4"
+    ],
+    "files": [
+      "electron/**/*",
+      "native/StarveilBootOverlay.exe",
+      "skin/**/*",
+      "wallpapers/*",
+      "assets/startup-video.mp4",
+      "assets/startup-video-alternate.mp4",
+      "assets/starveil-icon.ico",
+      "assets/starveil-icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/starveil-icon.ico",
+      "artifactName": "${productName}-${version}-win-${arch}.${ext}",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "星幕皮肤工作台",
+      "artifactName": "${productName}-安装版-${version}-win-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-win-${arch}.${ext}"
+    }
+  },
+  "dependencies": {
+    "yauzl": "^3.4.0"
+  }
+}
